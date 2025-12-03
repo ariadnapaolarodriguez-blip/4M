@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Jar of Hearts — Razones por las que te amo 🤍</title>
+<style>
+  :root{
+    --bg:#fff7fb;
+    --accent:#f7c7e6;
+    --muted:#7a6b7a;
+    --gold:#d4b36a;
+    --card:#ffffff;
+    --shadow: 0 8px 24px rgba(120,100,130,0.08);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    min-height:100vh;
+    display:flex;
+    align-items:flex-start;
+    justify-content:center;
+    padding:28px;
+    font-family: "Poppins", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: linear-gradient(180deg, #fff7fb 0%, #fefefe 100%);
+    color:var(--muted);
+  }
+
+  .card{
+    width: 960px;
+    max-width:96%;
+    background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.96));
+    border-radius:18px;
+    padding:28px;
+    box-shadow: var(--shadow);
+    display:grid;
+    grid-template-columns: 420px 1fr;
+    gap:22px;
+    align-items:start;
+  }
+
+  h1{
+    margin:0 0 10px 0;
+    font-size:20px;
+    color:#b25fa8;
+    letter-spacing:0.2px;
+  }
+
+  p.lead{
+    margin:0 0 18px 0;
+    color:#6f5a6f;
+    font-size:14px;
+  }
+
+  .jar-wrap{
+    position:relative;
+    width:100%;
+    max-width:420px;
+    margin:0 auto;
+  }
+
+  /* Jar artwork: a simple stylized jar using SVG-like shape background */
+  .jar-img{
+    width:100%;
+    display:block;
+    filter: drop-shadow(0 10px 20px rgba(170,120,160,0.08));
+  }
+
+  /* hearts absolute positioned over the jar area */
+  .heart{
+    position:absolute;
+    width:54px;
+    height:54px;
+    cursor:pointer;
+    transition: transform .18s ease, opacity .18s ease;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:12px;
+    font-weight:700;
+    user-select:none;
+    box-shadow: 0 6px 18px rgba(130,90,130,0.08);
+  }
+  .heart:active{ transform: scale(.95) }
+  .heart.revealed{ opacity:.35; transform: scale(.9) }
+
+  /* pastel color classes */
+  .c1{ background:#ffcad4; }
+  .c2{ background:#ffd8b5; }
+  .c3{ background:#fff1b8; }
+  .c4{ background:#c9f3db; }
+  .c5{ background:#d6d8ff; }
+  .c6{ background:#f7c1d1; }
+  .c7{ background:#ffe0d2; }
+  .c8{ background:#eaf9d9; }
+  .c9{ background:#c9f3db; }
+  .c10{ background:#d6d8ff; }
+  .c11{ background:#f7c1d1; }
+
+  /* heart shape using pseudo element */
+  .heart::before{
+    content:"";
+    width:88%;
+    height:88%;
+    background:inherit;
+    clip-path: polygon(50% 12%, 64% 24%, 76% 36%, 82% 50%, 82% 66%, 74% 78%, 64% 86%, 50% 100%, 36% 86%, 26% 78%, 18% 66%, 18% 50%, 24% 36%, 36% 24%);
+    display:block;
+    border-radius:12px;
+    box-shadow: inset 0 -4px 10px rgba(255,255,255,0.08);
+  }
+
+  /* right column content */
+  .content{
+    padding:6px 4px;
+  }
+
+  #messageBox{
+    margin-top:8px;
+    min-height:92px;
+    background:var(--card);
+    border-radius:12px;
+    padding:14px;
+    box-shadow: 0 6px 20px rgba(140,110,140,0.05);
+    text-align:left;
+    font-size:15px;
+    color:#553f57;
+  }
+
+  .instructions{
+    font-size:13px;
+    color:#866b86;
+    margin-bottom:8px;
+  }
+
+  /* ribbon-like playlist button (Button 3 chosen) */
+  .ribbon-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:10px 16px;
+    border-radius:999px;
+    background: linear-gradient(90deg, #ffd1e8 0%, #fff0d1 100%);
+    color:#6a3a6a;
+    font-weight:600;
+    text-decoration:none;
+    box-shadow: 0 8px 22px rgba(170,110,150,0.09);
+    transform: translateY(0);
+  }
+  .ribbon-btn .icon{
+    width:36px;
+    height:36px;
+    border-radius:8px;
+    background: linear-gradient(180deg, #ff9ac6, #ffcb9a);
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-weight:800;
+    box-shadow: 0 6px 16px rgba(170,100,120,0.12);
+  }
+
+  .final-note{
+    margin-top:12px;
+    font-size:14px;
+    color:#593d59;
+    display:flex;
+    gap:10px;
+    align-items:center;
+  }
+
+  footer{
+    margin-top:18px;
+    font-size:12px;
+    color:#a286a2;
+    text-align:center;
+  }
+
+  /* responsive */
+  @media (max-width:880px){
+    .card{ grid-template-columns: 1fr; padding:18px; }
+    .jar-wrap{ margin-bottom:10px; }
+  }
+</style>
+</head>
+<body>
+  <div class="card" role="main" aria-label="Jar of Hearts interactivo">
+    <div class="left">
+      <h1>Razones por las que te amo. <br><small style="font-size:12px;color:#8b6b8b">Abre cada corazóncito con mucho cuidado ✨</small></h1>
+
+      <div class="jar-wrap" style="height:520px;">
+        <!-- decorative jar background (SVG-like) -->
+        <svg class="jar-img" viewBox="0 0 420 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Jarra con corazón">
+          <defs>
+            <linearGradient id="g1" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0" stop-color="#ffffff" stop-opacity="0.9"/>
+              <stop offset="1" stop-color="#fff7fb" stop-opacity="0.9"/>
+            </linearGradient>
+          </defs>
+          <!-- jar body -->
+          <g transform="translate(10,12)">
+            <rect x="38" y="72" rx="40" ry="40" width="340" height="388" fill="url(#g1)" stroke="#f3e6ef" stroke-width="2"/>
+            <!-- jar glass shine -->
+            <ellipse cx="210" cy="460" rx="120" ry="12" fill="#faf6fb" opacity="0.9"/>
+            <!-- golden lid -->
+            <rect x="70" y="20" width="280" height="40" rx="12" fill="#e6c76a" stroke="#d1ab3f" stroke-width="2"/>
+            <rect x="60" y="36" width="300" height="18" rx="8" fill="#f4e9c1" opacity="0.35"/>
+          </g>
+        </svg>
+
+        <!-- clickable hearts: absolute positions relative to jar-wrap -->
+        <div class="heart c1" style="top:64px; left:170px;" onclick="reveal(1)" title="Abrir"></div>
+        <div class="heart c2" style="top:120px; left:110px;" onclick="reveal(2)"></div>
+        <div class="heart c3" style="top:112px; left:230px;" onclick="reveal(3)"></div>
+        <div class="heart c4" style="top:168px; left:70px;" onclick="reveal(4)"></div>
+        <div class="heart c5" style="top:168px; left:290px;" onclick="reveal(5)"></div>
+        <div class="heart c6" style="top:220px; left:170px;" onclick="reveal(6)"></div>
+        <div class="heart c7" style="top:252px; left:110px;" onclick="reveal(7)"></div>
+        <div class="heart c8" style="top:252px; left:230px;" onclick="reveal(8)"></div>
+        <div class="heart c9" style="top:308px; left:170px;" onclick="reveal(9)"></div>
+        <div class="heart c10" style="top:352px; left:120px;" onclick="reveal(10)"></div>
+        <div class="heart c11" style="top:352px; left:220px;" onclick="reveal(11)"></div>
+      </div>
+    </div>
+
+    <div class="content">
+      <p class="instructions">Toca un corazón dentro de la jarra para ver una razón. Puedes abrirlos en el orden que quieras.</p>
+
+      <div id="messageBox" aria-live="polite">Aquí aparecerá la razón cuando toques un corazón 💌</div>
+
+      <div class="final-note" id="finalNote" style="display:none;">
+        <div style="flex:1">
+          <div style="font-weight:700">Nota sorpresa</div>
+          <div style="font-size:14px; margin-top:6px;">Hice una playlist de cancioncitas qué me recuerdan a ti, te amo 🤍 4M.</div>
+        </div>
+        <div>
+          <a id="playlistBtn" class="ribbon-btn" href="#" target="_blank" rel="noopener">
+            <div class="icon">♫</div>
+            <div style="font-size:14px">Abrir playlist</div>
+          </a>
+        </div>
+      </div>
+
+      <footer>
+        Hecho con mucho amor 💖
+      </footer>
+    </div>
+  </div>
+
+  <!-- hidden audio iframe (autoplay may be blocked by some browsers) -->
+  <iframe id="ytplayer" width="0" height="0" src="https://www.youtube.com/embed/kPlSyYtE63M?autoplay=1&controls=0&loop=1&playlist=kPlSyYtE63M" frameborder="0" allow="autoplay"></iframe>
+
+<script>
+  const messages = [
+    "",
+    "Eres una bonita persona en todos los sentidos.",
+    "Me hablas bien lindo siempre.",
+    "Te preocupas por mi.",
+    "Me hablas muchote, y me encanta escucharte.",
+    "Eres sincero, o al menos tratas de serlo. (También eres un chismosito mi vida)",
+    "Cuando te conocí y empezamos a hablar en plan alguito más sentí que hicimos click, y aunque suene bien cursote pero creo que solo se hace click una vez en la vida.",
+    "Te extraño todo el tiempo, cuando tas en el trabajito, cuando sales, cuando te duermes, siempre preciosote.",
+    "Pienso en ti 24/7, me encantas.",
+    "Eres la casualidad más bonita que existe en mi vida, ya te lo he dicho pero nunca me imaginé estar así contigo.",
+    "Estás hermosoteeeeee, guapo, precioso.",
+    "Quiero que seas tú y solo tú mi amor🤍"
+  ];
+
+  // track revealed hearts
+  const revealed = {};
+
+  function reveal(n){
+    if(revealed[n]) return;
+    revealed[n] = true;
+
+    // mark heart as revealed (fade)
+    const hearts = document.getElementsByClassName('heart');
+    if(hearts[n-1]) hearts[n-1].classList.add('revealed');
+
+    const box = document.getElementById('messageBox');
+    box.innerHTML = messages[n];
+
+    // when last heart revealed show the final note
+    if(Object.keys(revealed).length >= 11){
+      setTimeout(()=> {
+        document.getElementById('finalNote').style.display = 'flex';
+      }, 600);
+    }
+  }
+
+  // set playlist link
+  const playlistUrl = "https://open.spotify.com/playlist/47Ak2T1vLBQLiXhwpDrnE3?si=ygsSWjP3RMqk8oJmyIeuTw";
+  document.getElementById('playlistBtn').href = playlistUrl;
+
+  // Accessibility: keyboard support for hearts
+  document.addEventListener('keydown', function(e){
+    // number keys 1-9 and 0 for 10, then '-' for 11 (optional)
+    const keymap = {
+      '1':1,'2':2,'3':3,'4':4,'5':5,'6':6,'7':7,'8':8,'9':9,'0':10,'-':11
+    };
+    if(keymap[e.key]) reveal(keymap[e.key]);
+  });
+
+  // mobile: try to play audio when user interacts (autoplay restrictions)
+  function tryPlayAudio(){
+    const iframe = document.getElementById('ytplayer');
+    // attempt to resume playback by reassigning src (may trigger)
+    iframe.src = iframe.src;
+    document.removeEventListener('touchstart', tryPlayAudio);
+    document.removeEventListener('click', tryPlayAudio);
+  }
+  document.addEventListener('touchstart', tryPlayAudio, {passive:true});
+  document.addEventListener('click', tryPlayAudio, {passive:true});
+</script>
+</body>
+</html>
